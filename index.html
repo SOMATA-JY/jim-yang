@@ -190,12 +190,13 @@
   <ol class="flow reveal">
     <li><b>Organs with an inside</b><span>Airways, vessels, blood pools and brain folds are now part of each shape.</span></li>
     <li><b>Blocks of tissue</b><span>Cells are followed in small blocks, 1.2 mm wide, placed in real tissue.</span></li>
-    <li><b>One view per scale</b><span>From the whole organ, to one block, to single cells.</span></li>
+    <li><b>One view per scale</b><span>From the body, to an organ, to a block, to single cells.</span></li>
   </ol>
 
   <figure class="figure reveal">
-    <ol class="tiles ladder">
-      <li><img src="images/somata-v2-organ.jpg" data-zoom alt="A lung with its airways and vessels" loading="lazy"><b>Organ</b><span>300 mm</span></li>
+    <ol class="tiles four ladder">
+      <li><img src="images/somata-v2-body.jpg" data-zoom alt="The body of a virtual patient with its organs; a box marks the liver" loading="lazy"><b>Body</b><span>940 mm</span></li>
+      <li><img src="images/somata-v2-liver.jpg" data-zoom alt="A liver with two large vessels; a box marks a block" loading="lazy"><b>Liver</b><span>200 mm</span></li>
       <li><img src="images/somata-v2-block.jpg" data-zoom alt="A block of tissue with a tumour cut open" loading="lazy"><b>Block</b><span>1.2 mm</span></li>
       <li><img src="images/somata-v2-cells.jpg" data-zoom alt="Single cells at the edge of the tumour" loading="lazy"><b>Cells</b><span>0.12 mm</span></li>
     </ol>
@@ -205,7 +206,7 @@
       <li style="--dot:#e8702a">Mobile</li>
       <li style="--dot:#a8a8a8">Dead core</li>
     </ul>
-    <figcaption>One model, three scales. Left: a lung with its airways (dark grey) and vessels (red and purple). The dots mark two blocks, drawn far larger than they are. Middle: one block with a tumour, cut open. Right: a window at the edge of that tumour, with every cell at its real size. The tumour shown grew in a block of a liver.</figcaption>
+    <figcaption>One model, four scales. Each picture is a zoom into the box of the one before. The box in the liver marks one block, drawn far larger than it is. The block holds a tumour, shown cut open. The last picture is a window at the edge of that tumour, with every cell at its real size.</figcaption>
   </figure>
 
   <div class="prose">
@@ -214,11 +215,16 @@
     <p>An organ segmented from CT or MRI becomes a signed-distance field: a map that tells every point how far it is from the organ surface. Cells cannot cross that surface. Tumour cells live in tissue, so every block is placed clear of airways, vessels and folds. The library covers 16 primary sites and 20 secondary sites.</p>
   </div>
   <figure class="figure reveal">
-    <ol class="tiles two">
-      <li><img src="images/somata-v2-heart.jpg" data-zoom alt="A heart with its two blood pools" loading="lazy"><b>Heart</b><span>with its blood pools</span></li>
-      <li><img src="images/somata-v2-brain.jpg" data-zoom alt="A brain with its folds" loading="lazy"><b>Brain</b><span>with its folds</span></li>
+    <div class="frame"><img src="images/somata-v2-bodyviews.jpg" data-zoom alt="The organs of the library at their place in one body, from three sides" loading="lazy"></div>
+    <figcaption>The organs of the library at their place in the body of a virtual patient: from the front, from the side and from the back. The body is a composite for display. Trunk, head and brain come from three persons.</figcaption>
+  </figure>
+  <figure class="figure reveal">
+    <ol class="tiles">
+      <li><img src="images/somata-v2-lung.jpg" data-zoom alt="A lung with its airways and vessels" loading="lazy"><b>Lung</b><span>airways and vessels</span></li>
+      <li><img src="images/somata-v2-heart.jpg" data-zoom alt="A heart with its two blood pools" loading="lazy"><b>Heart</b><span>blood pools</span></li>
+      <li><img src="images/somata-v2-brain.jpg" data-zoom alt="A brain with its folds" loading="lazy"><b>Brain</b><span>folds</span></li>
     </ol>
-    <figcaption>Two organs of the library. The dots mark blocks of tissue, drawn far larger than they are. Source shapes: TotalSegmentator dataset (CC BY 4.0); Colin 27 Average Brain, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.</figcaption>
+    <figcaption>Three organs with their inside. The dots mark blocks of tissue, drawn far larger than they are.</figcaption>
   </figure>
 
   <div class="prose">
@@ -243,6 +249,10 @@
     <li><b>Colonies</b><span>Groups that survive grow into new tumours.</span></li>
   </ol>
   <figure class="figure reveal">
+    <div class="frame"><img src="images/somata-v2-state.jpg" data-zoom alt="The body at three times of one run, with a symbol at each site that holds tumour cells" loading="lazy"></div>
+    <figcaption>One run at three times: before the first arrival, with half of the sites reached, and at the end. Red: the primary tumour, in the liver. Blue: a site that holds tumour cells. The spheres are symbols. They grow with the number of cells; the tumours themselves are far too small to see at this scale.</figcaption>
+  </figure>
+  <figure class="figure reveal">
     <div class="frame"><img src="images/somata-v2-spread.jpg" data-zoom alt="Young colonies in three secondary blocks" loading="lazy"></div>
     <figcaption>Young colonies in three blocks at the end of one run: inside a liver, at the edge of a liver (the grey plane is its capsule) and inside a kidney. Each panel shows the central 0.6 mm of a block.</figcaption>
   </figure>
@@ -264,6 +274,7 @@
     <h2>Where it is going</h2>
     <p>One reproducible, open pipeline: from a medical image, to a tumour growing in that anatomy, to virtual tests of therapy.</p>
   </div>
+  <p class="note">Organ shapes in the figures: drawn from the labels of the TotalSegmentator dataset (CC BY 4.0). Brain: Colin 27 Average Brain, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.</p>
 </section>
 
 <!-- ---------- ODE-OPT ---------- -->
