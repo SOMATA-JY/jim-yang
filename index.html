@@ -182,48 +182,72 @@
   <div class="prose">
     <h2>The idea</h2>
     <p>Most cell-level tumour models grow their tumour in a box. A real tumour grows inside an organ, and the shape of that organ decides where the tumour can go.</p>
-    <p>SOMATA — Spatial Organ-resolved Metastasis with Agents on Three-dimensional Anatomy — follows a tumour cell by cell, from its first divisions to its spread to other organs, on real anatomy. Every cancer cell is one agent. It grows, divides, pushes its neighbours, moves and dies in three dimensions.</p>
+    <p>SOMATA — Spatial Organ-resolved Metastasis with Agents on Three-dimensional Anatomy — follows a tumour cell by cell, from its first divisions to its spread to other organs. Every cancer cell is one agent. It grows, divides, pushes its neighbours, moves and dies in three dimensions.</p>
 
+    <h2>New in version 2</h2>
+    <p>Version 2 looks inside the organs, and shows the model at every scale.</p>
+  </div>
+  <ol class="flow reveal">
+    <li><b>Organs with an inside</b><span>Airways, vessels, blood pools and brain folds are now part of each shape.</span></li>
+    <li><b>Blocks of tissue</b><span>Cells are followed in small blocks, 1.2 mm wide, placed in real tissue.</span></li>
+    <li><b>One view per scale</b><span>From the whole organ, to one block, to single cells.</span></li>
+  </ol>
+
+  <figure class="figure reveal">
+    <ol class="tiles ladder">
+      <li><img src="images/somata-v2-organ.jpg" data-zoom alt="A lung with its airways and vessels" loading="lazy"><b>Organ</b><span>300 mm</span></li>
+      <li><img src="images/somata-v2-block.jpg" data-zoom alt="A block of tissue with a tumour cut open" loading="lazy"><b>Block</b><span>1.2 mm</span></li>
+      <li><img src="images/somata-v2-cells.jpg" data-zoom alt="Single cells at the edge of the tumour" loading="lazy"><b>Cells</b><span>0.12 mm</span></li>
+    </ol>
+    <ul class="legend">
+      <li style="--dot:#12a37d">Dividing</li>
+      <li style="--dot:#1e6fd6">Resting</li>
+      <li style="--dot:#e8702a">Mobile</li>
+      <li style="--dot:#a8a8a8">Dead core</li>
+    </ul>
+    <figcaption>One model, three scales. Left: a lung with its airways (dark grey) and vessels (red and purple). The dots mark two blocks, drawn far larger than they are. Middle: one block with a tumour, cut open. Right: a window at the edge of that tumour, with every cell at its real size. The tumour shown grew in a block of a liver.</figcaption>
+  </figure>
+
+  <div class="prose">
     <h2>How it works</h2>
     <h3>1 · Geometry</h3>
-    <p>An organ segmented from CT, MRI or a surface mesh becomes a signed-distance field: a map that tells every point how far it is from the organ surface. Cells cannot cross that surface. The library covers 16 primary sites and 20 secondary sites, most of them with a real shape.</p>
+    <p>An organ segmented from CT or MRI becomes a signed-distance field: a map that tells every point how far it is from the organ surface. Cells cannot cross that surface. Tumour cells live in tissue, so every block is placed clear of airways, vessels and folds. The library covers 16 primary sites and 20 secondary sites.</p>
   </div>
   <figure class="figure reveal">
-    <div class="organs">
-      <div><img src="images/organ-kidney.jpg" alt="Kidney surface" loading="lazy"><span>Kidney</span></div>
-      <div><img src="images/organ-lung.jpg" alt="Lung surface" loading="lazy"><span>Lung</span></div>
-      <div><img src="images/organ-pancreas.jpg" alt="Pancreas surface" loading="lazy"><span>Pancreas</span></div>
-      <div><img src="images/organ-stomach.jpg" alt="Stomach surface" loading="lazy"><span>Stomach</span></div>
-      <div><img src="images/organ-colon.jpg" alt="Colon surface" loading="lazy"><span>Colon</span></div>
-      <div><img src="images/organ-spleen.jpg" alt="Spleen surface" loading="lazy"><span>Spleen</span></div>
-      <div><img src="images/organ-heart.jpg" alt="Heart surface" loading="lazy"><span>Heart</span></div>
-      <div><img src="images/organ-brain.jpg" alt="Brain surface" loading="lazy"><span>Brain</span></div>
-    </div>
-    <figcaption>Eight organ surfaces from the library, rebuilt from medical images. Source shapes: TotalSegmentator dataset (CC BY 4.0).</figcaption>
+    <ol class="tiles two">
+      <li><img src="images/somata-v2-heart.jpg" data-zoom alt="A heart with its two blood pools" loading="lazy"><b>Heart</b><span>with its blood pools</span></li>
+      <li><img src="images/somata-v2-brain.jpg" data-zoom alt="A brain with its folds" loading="lazy"><b>Brain</b><span>with its folds</span></li>
+    </ol>
+    <figcaption>Two organs of the library. The dots mark blocks of tissue, drawn far larger than they are. Source shapes: TotalSegmentator dataset (CC BY 4.0); Colin 27 Average Brain, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.</figcaption>
   </figure>
 
   <div class="prose">
     <h3>2 · Cells and nutrient</h3>
-    <p>Cells consume a nutrient that enters at the tumour surface. Deep inside, the supply runs out. Cells there starve, die, and form a necrotic core.</p>
+    <p>Cells consume a nutrient that enters at the tumour surface. Deep inside, the supply runs out. Cells there first stop dividing, then die. Three layers form: a dividing rim, a resting band and a dead core.</p>
   </div>
   <figure class="figure reveal">
-    <div class="frame dark"><img src="images/somata-pancreas.jpg" data-zoom alt="Simulated tumour inside a pancreas" loading="lazy"></div>
-    <figcaption>A simulated tumour confined by the shape of a pancreas. Left: living cells. Right: the necrotic core inside the same tumour.</figcaption>
+    <div class="frame"><img src="images/somata-v2-section.jpg" data-zoom alt="A slice through a simulated tumour: cells by state, and the nutrient field" loading="lazy"></div>
+    <figcaption>A slice through the centre of one simulated tumour. Left: the cells, coloured by state. Mesenchymal cells are the mobile ones. Right: the nutrient in the same slice. The two lines mark the levels at which cells stop dividing and at which they die.</figcaption>
   </figure>
 
   <div class="prose">
-    <h3>3 · Layers</h3>
-    <p>Between the dividing rim and the dead core lies a band of quiescent cells: alive, but no longer dividing. SOMATA resolves all three layers.</p>
+    <h3>3 · Spread</h3>
+    <p>Mobile cells leave the primary tumour and reach other organs. Most of them fail there. A few found a new tumour.</p>
   </div>
+  <ol class="flow reveal">
+    <li><b>Primary tumour</b><span>Grows in a block of the first organ.</span></li>
+    <li><b>Mobile cells</b><span>Some cells change state and leave.</span></li>
+    <li><b>Travel</b><span>They reach other organs through the blood.</span></li>
+    <li><b>Arrival</b><span>They land in blocks of the secondary sites.</span></li>
+    <li><b>Bottleneck</b><span>Cells in very small groups tend to die.</span></li>
+    <li><b>Colonies</b><span>Groups that survive grow into new tumours.</span></li>
+  </ol>
   <figure class="figure reveal">
-    <div class="frame dark"><img src="images/somata-layers.jpg" data-zoom alt="Proliferating, quiescent and necrotic layers of one simulated tumour" loading="lazy"></div>
-    <figcaption>One tumour, three layers. Left to right: proliferating cells, quiescent cells, necrotic core. Shown in a test domain.</figcaption>
+    <div class="frame"><img src="images/somata-v2-spread.jpg" data-zoom alt="Young colonies in three secondary blocks" loading="lazy"></div>
+    <figcaption>Young colonies in three blocks at the end of one run: inside a liver, at the edge of a liver (the grey plane is its capsule) and inside a kidney. Each panel shows the central 0.6 mm of a block.</figcaption>
   </figure>
 
   <div class="prose">
-    <h3>4 · Spread</h3>
-    <p>Some cells leave the primary tumour and travel to other organs. Where a few of them survive and settle, a secondary tumour begins.</p>
-
     <h2>Open source</h2>
     <p>SOMATA is being released in stages. The first stage, the geometry toolkit, is public. Much of the rest is already built and tested, and will be uploaded step by step.</p>
   </div>
